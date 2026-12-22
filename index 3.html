@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff6b4a">
+<title>A Different Start</title>
+<style>
+:root{--ink:#24164a;--coral:#ff6b4a;--sun:#ffc23d;--teal:#0f7c78;--blue:#3446c8;--paper:#fff4dc;
+--serif:ui-serif,"New York","Iowan Old Style",Georgia,serif;--sans:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--coral);font-family:var(--sans)}
+.scene{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;visibility:hidden;background:var(--bg);color:var(--fg)}
+.scene.on,.scene.was{visibility:visible}
+.scene.was{z-index:1}
+.scene.on{z-index:2;animation:open .9s cubic-bezier(.7,0,.2,1) both}
+@keyframes open{from{clip-path:circle(0 at 50% 92%)}to{clip-path:circle(150% at 50% 92%)}}
+.scene::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(currentColor .7px,transparent .8px);background-size:7px 7px}
+.wrap{position:relative;z-index:1;min-height:100%;max-width:560px;margin:auto;display:flex;flex-direction:column;
+padding:calc(env(safe-area-inset-top) + 150px) 28px calc(env(safe-area-inset-bottom) + 110px)}
+h1,h2,.sign{font-family:var(--serif);font-weight:600;letter-spacing:-.025em}
+h1{font-size:clamp(3rem,15vw,5.2rem);line-height:.98;font-style:italic;margin:auto 0 32px}
+h2{font-size:clamp(2.4rem,11.5vw,3.8rem);line-height:1;margin-bottom:36px}
+p{font-size:clamp(1.12rem,4.8vw,1.3rem);line-height:1.65;margin-bottom:26px;text-wrap:pretty}
+.sign{font-size:1.4rem;font-style:italic;margin-bottom:auto}
+.r{opacity:0}
+.on .r{animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d)}
+@keyframes rise{from{opacity:0;transform:translateY(22px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+#s0{--bg:var(--coral);--fg:var(--ink)}
+#s1{--bg:var(--paper);--fg:var(--ink)}
+#s2{--bg:var(--teal);--fg:var(--paper)}
+#s3{--bg:var(--sun);--fg:var(--ink)}
+#s4{--bg:var(--blue);--fg:var(--paper)}
+
+.blob{position:absolute;border-radius:50%;pointer-events:none;animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-24px,30px) scale(1.08)}}
+#s0 .a{width:70vmin;height:70vmin;background:var(--sun);right:-30vmin;top:-8vmin}
+#s0 .b{width:38vmin;height:38vmin;background:#ff9bb0;left:-18vmin;bottom:14vh;animation-delay:-4s}
+#s1 p:nth-of-type(2){background:var(--sun);padding:24px;border-radius:4px 44px 4px 4px;transform-origin:left}
+#s2 .a{width:60vmin;height:60vmin;border:14vmin solid var(--blue);right:-36vmin;top:12vh;opacity:.7}
+#s2 p:nth-of-type(2){border-left:6px solid var(--sun);padding-left:20px}
+#s3 p:nth-of-type(2){margin-left:24px}
+#s3 p:nth-of-type(3){font-family:var(--serif);font-style:italic;font-size:1.75rem;line-height:1.35;color:var(--blue)}
+#s3 .a{width:110vmin;height:110vmin;background:var(--coral);opacity:.35;bottom:-75vmin;left:-5vmin}
+
+#s4 .wrap{align-items:center;justify-content:center;padding-top:calc(env(safe-area-inset-top) + 130px)}
+.door{position:relative;width:min(78vw,330px);height:min(58vh,460px);border-radius:999px 999px 12px 12px;background:var(--sun);color:var(--ink);overflow:hidden;perspective:900px;display:grid;place-items:center;text-align:center;box-shadow:0 0 0 12px var(--coral)}
+.door .sign{font-size:2.8rem;line-height:1.1;padding:20px;margin:0;position:relative}
+.leaf{position:absolute;inset:0;background:var(--teal);transform-origin:left;transition:transform 1.8s cubic-bezier(.6,0,.2,1)}
+.leaf::after{content:"";position:absolute;right:24px;top:55%;width:18px;height:18px;border-radius:50%;background:var(--paper)}
+.door.open .leaf{transform:rotateY(-104deg)}
+
+#thread{position:fixed;z-index:3;top:calc(env(safe-area-inset-top) + 8px);left:0;width:100%;height:130px;touch-action:none;cursor:pointer}
+#thread path{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .8s}
+nav{position:fixed;z-index:4;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);display:flex;justify-content:center;align-items:center;gap:18px}
+button{font:600 26px var(--sans);width:64px;height:64px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);box-shadow:0 5px 0 rgba(0,0,0,.22);cursor:pointer;transition:transform .2s}
+button:active{transform:translateY(4px) scale(.95)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#back{width:48px;height:48px;background:var(--paper);color:var(--ink);font-size:20px}
+.start #back{display:none}
+.start #next{width:96px;height:96px;font-size:38px;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.dot{position:fixed;z-index:5;width:10px;height:10px;border-radius:50%;pointer-events:none;animation:pop .8s ease-out forwards}
+@keyframes pop{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+@media (max-height:700px){h1{font-size:3rem}.wrap{padding-top:calc(env(safe-area-inset-top) + 130px)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body class="start">
+
+<svg id="thread" aria-hidden="true"><path/></svg>
+
+<main>
+<section class="scene on" id="s0"><i class="blob a"></i><i class="blob b"></i><div class="wrap">
+<h1 class="r" style="--d:.3s">well… this is unexpected, isn’t it?</h1>
+<div class="sign r" style="--d:1.4s">from shaker to kirya</div>
+</div></section>
+
+<section class="scene" id="s1"><div class="wrap">
+<h2 class="r" style="--d:.4s">A Little Honesty</h2>
+<p class="r" style="--d:.9s">ana aaref en elly hasal benena makansh ahsan haga, w en el nehayaa makansh shakl kont atmana enena neewsal leeh.</p>
+<p class="r" style="--d:2.2s">bas 3ala ad ma elly hasal kan wehesh, ana mesh baaktb da aashan aateb aw aftah ay khena2a adeema.</p>
+</div></section>
+
+<section class="scene" id="s2"><i class="blob a"></i><div class="wrap">
+<h2 class="r" style="--d:.4s">No Hard Feelings</h2>
+<p class="r" style="--d:.9s">ana mesh baansaa elly hasal, w mesh baatamel k2eno makansh.</p>
+<p class="r" style="--d:2s">bas baaref en momken el haga tekhlas b taree2a we tefdal feeh forsa enena netkalem tany.</p>
+<p class="r" style="--d:3.2s">w ana mesh 3ayez ay haga gheir enena neb2a comfortable fe kalamna zay ay so7ab.</p>
+</div></section>
+
+<section class="scene" id="s3"><i class="blob a"></i><div class="wrap">
+<h2 class="r" style="--d:.4s">A Different Start</h2>
+<p class="r" style="--d:.9s">mesh lazem nergaa zay zaman, w mesh lazem nensa kol haga.</p>
+<p class="r" style="--d:2s">momken nebda men gedeed, be shwaya shwaya, men gheir pressure wala expectations.</p>
+<p class="r" style="--d:3.3s">just a fresh start, and maybe a better friendship this time.</p>
+</div></section>
+
+<section class="scene" id="s4"><div class="wrap">
+<div class="door">
+<div class="sign">from shaker to kirya</div>
+<div class="leaf"></div>
+</div>
+</div></section>
+</main>
+
+<nav>
+<button id="back" aria-label="Back">←</button>
+<button id="next" aria-label="Start">→</button>
+</nav>
+
+<script>
+(()=>{
+const scenes=[...document.querySelectorAll('.scene')],svg=document.getElementById('thread'),path=svg.querySelector('path'),
+next=document.getElementById('next'),back=document.getElementById('back'),door=document.querySelector('.door'),
+knots=[1,.7,.4,.12,0],colors=['#24164a','#3446c8','#ffc23d','#24164a','#ffc23d'];
+let i=0,k=1,extra=0,busy=false,timer;
+scenes.forEach((s,n)=>s.inert=n>0);
+
+function go(n){
+  if(busy||n===i||n<0||n>=scenes.length)return;
+  busy=true;
+  const old=scenes[i],s=scenes[n];
+  old.classList.remove('on');old.classList.add('was');old.inert=true;
+  s.scrollTop=0;s.classList.add('on');s.inert=false;
+  i=n;extra=0;
+  document.body.classList.toggle('start',i===0);
+  next.textContent=i===4?'↺':'→';
+  next.setAttribute('aria-label',i===4?'Replay':i===0?'Start':'Next');
+  clearTimeout(timer);door.classList.remove('open');
+  if(i===4)timer=setTimeout(()=>{door.classList.add('open');burst(innerWidth/2,innerHeight/2,40)},1300);
+  setTimeout(()=>{old.classList.remove('was');busy=false},950);
+}
+next.onclick=()=>go(i===4?0:i+1);
+back.onclick=()=>go(i-1);
+door.onclick=()=>door.classList.toggle('open');
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+
+function burst(x,y,count){
+  for(let n=0;n<count;n++){
+    const d=document.createElement('i'),a=Math.random()*6.28,r=40+Math.random()*(count>12?180:60);
+    d.className='dot';
+    d.style.cssText=`left:${x}px;top:${y}px;background:${['#ffc23d','#ff6b4a','#fff4dc','#3446c8','#0f7c78'][n%5]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px`;
+    document.body.append(d);setTimeout(()=>d.remove(),850);
+  }
+}
+/* The thread: tangled at first, smoother with each step. Touch it to loosen it. */
+const loosen=e=>{extra=Math.min(extra+(e.type==='pointerdown'?.2:.012),1)};
+svg.addEventListener('pointerdown',e=>{loosen(e);burst(e.clientX,e.clientY,8)});
+svg.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')loosen(e)});
+
+function draw(t){
+  const target=Math.max(knots[i]-extra,0);
+  k+=(target-k)*.05;
+  const w=svg.clientWidth,pts=[];
+  for(let n=0;n<=240;n++){
+    const u=n/240,env=Math.sin(u*Math.PI),a=u*Math.PI*14;
+    const x=-10+u*(w+20)+k*env*34*Math.sin(a);
+    const y=65+k*env*(30*Math.cos(a)+14*Math.sin(a*.37))+Math.sin(u*6+t/900)*7;
+    pts.push(x.toFixed(1)+' '+y.toFixed(1));
+  }
+  path.setAttribute('d','M'+pts.join('L'));
+  path.style.stroke=colors[i];
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
